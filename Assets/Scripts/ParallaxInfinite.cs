@@ -6,25 +6,21 @@ public class ParallaxInfinite : MonoBehaviour
     [Range(0f, 1f)]
     public float parallaxFactor;
 
-    private float startPosX;
-    private Vector3 lastCamPos;
+    private float _startPosX;
+    private Vector3 _lastCamPos;
 
     void Start()
     {
-        startPosX = transform.position.x;
-        lastCamPos = cam.position;
-
-        
+        _startPosX = transform.position.x;
+        _lastCamPos = cam.position;
     }
 
     void LateUpdate()
     {
-        float delta = cam.position.x - lastCamPos.x;
-        lastCamPos = cam.position;
-
-        startPosX += delta * (1 - parallaxFactor);
-        transform.position = new Vector3(startPosX, transform.position.y, transform.position.z);
-
-        
+        float delta = cam.position.x - _lastCamPos.x;
+        _lastCamPos = cam.position;
+        _startPosX += delta * (1 - parallaxFactor);
+        transform.position = new Vector3(_startPosX, transform.position.y, transform.position.z);
     }
+    
 }

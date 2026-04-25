@@ -8,7 +8,7 @@ public class PlayerManager : MonoBehaviour {
 
     [SerializeField] private Vector3 startPosition;
     
-    private AudioManager audioManager;
+    
     [SerializeField] private AudioClip deathClip;
     
     [SerializeField] private ParticleSystem landInEffect;
@@ -23,12 +23,12 @@ public class PlayerManager : MonoBehaviour {
     private bool                m_combatIdle = false;
     private bool                m_isDead = false;
 
-
+    private AudioManager _audioManager;
     // Use this for initialization
     void Start () {
         m_animator = GetComponent<Animator>();
         m_body2d = GetComponent<Rigidbody2D>();
-        audioManager = FindAnyObjectByType(typeof(AudioManager)) as AudioManager;
+        _audioManager = FindAnyObjectByType(typeof(AudioManager)) as AudioManager;
         m_groundSensor = transform.Find("GroundSensor").GetComponent<Sensor_Bandit>();
     }
 	
@@ -68,21 +68,9 @@ public class PlayerManager : MonoBehaviour {
 
         // -- Handle Animations --
         //Death
-        if (Input.GetKeyDown("e")) {
-            if(!m_isDead)
-                m_animator.SetTrigger("Death");
-            else
-                m_animator.SetTrigger("Recover");
-
-            m_isDead = !m_isDead;
-        }
-            
-        //Hurt
-        else if (Input.GetKeyDown("q"))
-            m_animator.SetTrigger("Hurt");
-
+        
         //Attack
-        else if(Input.GetMouseButtonDown(0)) {
+        if(Input.GetMouseButtonDown(0)) {
             m_animator.SetTrigger("Attack");
         }
 
@@ -144,13 +132,13 @@ public class PlayerManager : MonoBehaviour {
 
     private void ResetPlayer()
     {
-        this.transform.position = startPosition;
-        this.transform.rotation = Quaternion.identity;
+        transform.position = startPosition;
+        transform.rotation = Quaternion.identity;
     }
 
     private IEnumerator DieAndRecoverCoroutine()
     {
-        audioManager.PlaySFX(deathClip);
+        _audioManager.PlaySFX(deathClip);
         
         Vector3 delta = new Vector3(2f, 2f, 0f);
         ParticleSystem deathEffect1Act = Instantiate(deathEffect1, transform.position + delta, Quaternion.identity);
@@ -173,4 +161,5 @@ public class PlayerManager : MonoBehaviour {
         ResetPlayer();
         m_isDead = false;
     }
+    
 }

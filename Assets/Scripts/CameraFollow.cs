@@ -2,17 +2,17 @@ using UnityEngine;
 
 public class CameraFollow : MonoBehaviour
 {
-    [Header("Takip Ayarları")]
+    [Header("Follow Settings")]
     public Transform target;
     public Vector3 offset = new Vector3(0f, 0f, -10f);
     public float smoothTime = 0.25f;
 
-    private Vector3 velocity = Vector3.zero;
-    private float initialY; 
+    private Vector3 _velocity = Vector3.zero;
+    private float _initialY; 
 
     void Start()
     {
-        initialY = transform.position.y;
+        _initialY = transform.position.y;
     }
 
     void LateUpdate()
@@ -20,8 +20,8 @@ public class CameraFollow : MonoBehaviour
         if (target == null) return;
 
         float targetX = target.position.x + offset.x;
-        Vector3 targetPosition = new Vector3(targetX, initialY, offset.z);
+        Vector3 targetPosition = new Vector3(targetX, _initialY, offset.z);
 
-        transform.position = Vector3.SmoothDamp(transform.position, targetPosition, ref velocity, smoothTime);
+        transform.position = Vector3.SmoothDamp(transform.position, targetPosition, ref _velocity, smoothTime);
     }
 }
