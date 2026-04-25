@@ -4,6 +4,11 @@ using UnityEngine;
 
 public class EnemyAI : MonoBehaviour
 {
+    [SerializeField] private ParticleSystem deathEffect1;
+    [SerializeField] private ParticleSystem deathEffect2;
+    [SerializeField] private AudioClip deathClip;
+    private AudioManager audioManager;
+    
     [Header("Pathfinding")]
     public Transform target;
     public float activateDistance = 50f;
@@ -46,6 +51,7 @@ public class EnemyAI : MonoBehaviour
 
     public void Start()
     {
+        audioManager = FindAnyObjectByType(typeof(AudioManager)) as AudioManager;
         seeker = GetComponent<Seeker>();
         rb = GetComponent<Rigidbody2D>();
         col = GetComponent<Collider2D>();
@@ -211,6 +217,20 @@ public class EnemyAI : MonoBehaviour
         m_isDead = true;
         rb.linearVelocity = Vector2.zero;
         rb.gravityScale = 0f; 
+        
+        audioManager.PlaySFX(deathClip);
+                
+        Vector3 delta = new Vector3(2f, 2f, 0f);
+        ParticleSystem deathEffect1Act = Instantiate(deathEffect1, transform.position + delta, Quaternion.identity);
+    
+        deathEffect1Act.Play();
+    
+        Destroy(deathEffect1Act.gameObject, 2f);
+        ParticleSystem deathEffect2Act = Instantiate(deathEffect2, transform.position, Quaternion.identity);
+    
+        deathEffect2Act.Play();
+    
+        Destroy(deathEffect2Act.gameObject, 2f);
         
         if (m_animator != null) m_animator.SetTrigger("Death");
 

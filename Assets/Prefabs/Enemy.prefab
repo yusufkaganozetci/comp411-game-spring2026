@@ -232,6 +232,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 883897c93f3968146ba5de7ce76662c0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
+  deathEffect1: {fileID: 5985634496115995770, guid: 463cf9f7af4680240898f6aeba3fe3e6, type: 3}
+  deathEffect2: {fileID: 8791802859067835849, guid: ae07f2a45f14a82428409cfe410e6002, type: 3}
+  deathClip: {fileID: 8300000, guid: a9773c0c5d8748a4cb36357a6b6a9bdc, type: 3}
   target: {fileID: 0}
   activateDistance: 50
   pathUpdateSeconds: 0.5
